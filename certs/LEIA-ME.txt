@@ -1,0 +1,3 @@
+Coloque aqui o certificado CA do Aiven com o nome aiven-ca.pem
+(Aiven > o seu serviço MySQL > Overview > CA certificate > Download).
+É um certificado público, pode ser enviado para o GitHub.

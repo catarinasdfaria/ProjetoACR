@@ -1,0 +1,39 @@
+/* Tema simples sobre o Bootstrap 5: fundo creme, castanho claro e bege.
+   Quase tudo usa as classes normais do Bootstrap; aqui só se mudam as cores. */
+
+:root {
+  --bs-body-bg: #fbf6ee;
+  --bs-body-color: #4a3a2c;
+  --bs-link-color: #8a6446;
+  --bs-link-hover-color: #5a4332;
+  --bs-border-color: #e6d8c3;
+  --bs-border-radius: .375rem;
+}
+
+.navbar, footer { background: #f1e6d6; }
+.navbar-brand { font-weight: 700; color: #5a4332; }
+
+.btn-primary {
+  --bs-btn-bg: #8a6446; --bs-btn-border-color: #8a6446;
+  --bs-btn-hover-bg: #6f4f37; --bs-btn-hover-border-color: #6f4f37;
+  --bs-btn-active-bg: #5a4332; --bs-btn-active-border-color: #5a4332;
+  --bs-btn-disabled-bg: #8a6446; --bs-btn-disabled-border-color: #8a6446;
+}
+.btn-outline-primary {
+  --bs-btn-color: #8a6446; --bs-btn-border-color: #8a6446;
+  --bs-btn-hover-bg: #8a6446; --bs-btn-hover-border-color: #8a6446;
+  --bs-btn-active-bg: #8a6446; --bs-btn-active-border-color: #8a6446;
+}
+
+.card { --bs-card-bg: #fff; --bs-card-border-color: #e6d8c3; }
+.card-img-top { aspect-ratio: 4 / 3; object-fit: cover; }
+
+.form-control:focus, .form-select:focus {
+  border-color: #a47c5b; box-shadow: 0 0 0 .2rem rgba(164, 124, 91, .25);
+}
+
+.pagination {
+  --bs-pagination-color: #8a6446; --bs-pagination-hover-color: #5a4332;
+  --bs-pagination-focus-color: #5a4332;
+  --bs-pagination-active-bg: #8a6446; --bs-pagination-active-border-color: #8a6446;
+}
