@@ -6,12 +6,6 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Todas as rotas da loja num só ficheiro (já não existe routes/auth.php)
-|--------------------------------------------------------------------------
-*/
-
 // ---------- Área pública: qualquer visitante ----------
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/contactos', [PageController::class, 'contact'])->name('contact');
