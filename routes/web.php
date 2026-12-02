@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProductController;
@@ -14,14 +13,8 @@ Route::post('/contactos', [PageController::class, 'sendContact'])->name('contact
 Route::get('/produtos', [ProductController::class, 'index'])->name('products.index');
 Route::get('/categorias', [CategoryController::class, 'index'])->name('categories.index');
 
-// ---------- Autenticação ----------
-Route::middleware('guest')->group(function () {
-    Route::get('/entrar', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/entrar', [AuthController::class, 'login'])->middleware('throttle:10,1');
-    Route::get('/registar', [AuthController::class, 'showRegister'])->name('register');
-    Route::post('/registar', [AuthController::class, 'register']);
-});
-Route::post('/sair', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+// ---------- Autenticação (Laravel Breeze: registo, login, logout) ----------
+require __DIR__ . '/auth.php';
 
 // ---------- Administração: só utilizadores autenticados E administradores ----------
 // "can:admin" usa a permissão definida em AppServiceProvider (Gate::define('admin', ...))
