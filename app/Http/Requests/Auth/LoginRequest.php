@@ -9,10 +9,6 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
-/**
- * Pedido de login (estrutura do Laravel Breeze): valida os campos,
- * tenta autenticar e limita as tentativas falhadas (5 por minuto).
- */
 class LoginRequest extends FormRequest
 {
     public function authorize(): bool
@@ -34,6 +30,17 @@ class LoginRequest extends FormRequest
             'email.required' => 'Indique o seu email.',
             'email.email' => 'Indique um email válido.',
             'password.required' => 'Indique a palavra-passe.',
+            // Regra geral (sem mensagem própria por campo)
+            'string' => 'O campo :attribute tem de ser texto.',
+        ];
+    }
+
+    /** Nomes dos campos usados no :attribute das mensagens. */
+    public function attributes(): array
+    {
+        return [
+            'email' => 'email',
+            'password' => 'palavra-passe',
         ];
     }
 
@@ -41,8 +48,7 @@ class LoginRequest extends FormRequest
     public function authenticate(): void
     {
         $this->ensureIsNotRateLimited();
-
-        if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
+        if (! Auth::attempt($this->only('email', 'password'))) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
@@ -70,6 +76,8 @@ class LoginRequest extends FormRequest
     }
 
     /** Chave do limitador: email + IP. */
+    // A chave do limitador é baseada no email e no IP do pedido, para evitar que um atacante consiga bloquear
+    // a conta de outro utilizador apenas conhecendo o email.
     public function throttleKey(): string
     {
         return Str::transliterate(Str::lower($this->string('email')) . '|' . $this->ip());

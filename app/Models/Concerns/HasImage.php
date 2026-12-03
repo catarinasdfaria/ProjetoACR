@@ -5,9 +5,6 @@ namespace App\Models\Concerns;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
 
-/**
- * Partilhado por Product e Category (ambos têm a coluna image_url).
- */
 trait HasImage
 {
     /** URL final da imagem: usado nas views como $model->image_src */
@@ -19,15 +16,11 @@ trait HasImage
             return asset('images/placeholder.svg');
         }
 
-        // URL completo (Cloudinary) ou caminho absoluto: usa tal como está.
-        // Caminho relativo (imagens do seeder em public/images): passa por asset().
+        // Se for um URL absoluto (http://, https://) ou relativo à raiz (/), devolve tal e qual.
         return Str::startsWith($url, ['http://', 'https://', '/']) ? $url : asset($url);
     }
 
-    /**
-     * Envia a imagem para o Cloudinary (se CLOUDINARY_URL estiver definido) ou, em
-     * desenvolvimento, guarda em storage/app/public. Devolve o URL a guardar na BD.
-     */
+    // Faz upload da imagem para o Cloudinary ou para o storage local, e devolve a URL final.
     public static function uploadImage(UploadedFile $file, string $folder): string
     {
         $cloudUrl = config('cloudinary.url');

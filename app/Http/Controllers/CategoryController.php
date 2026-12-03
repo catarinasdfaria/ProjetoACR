@@ -7,10 +7,6 @@ use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
-/**
- * CRUD de categorias.
- * index/show são públicos; create/store/edit/update/destroy só para admin (ver routes/web.php).
- */
 class CategoryController extends Controller
 {
     // ---- Público ----
@@ -34,11 +30,13 @@ class CategoryController extends Controller
 
     // ---- Admin ----
 
+    // cria categorias
     public function create()
     {
         return view('categories.form', ['category' => new Category]);
     }
 
+    // guarda a categoria
     public function store(Request $request)
     {
         $category = Category::create($this->validated($request));
@@ -47,11 +45,13 @@ class CategoryController extends Controller
             ->with('success', "Categoria «{$category->name}» criada.");
     }
 
+    // edita categorias
     public function edit(Category $category)
     {
         return view('categories.form', compact('category'));
     }
 
+    // guarda alterações à categoria
     public function update(Request $request, Category $category)
     {
         $category->update($this->validated($request, $category));
@@ -60,9 +60,10 @@ class CategoryController extends Controller
             ->with('success', "Categoria «{$category->name}» atualizada.");
     }
 
+    // elimina categorias
     public function destroy(Category $category)
     {
-        // Regra de negócio: não se apaga uma categoria que ainda tem produtos
+        // não se apaga uma categoria que ainda tem produtos
         if ($category->products()->exists()) {
             return back()->with('error', "A categoria «{$category->name}» ainda tem produtos. Mude ou elimine esses produtos primeiro.");
         }
@@ -83,15 +84,25 @@ class CategoryController extends Controller
         ], [
             'name.required' => 'Indique o nome da categoria.',
             'name.min' => 'O nome deve ter pelo menos :min caracteres.',
+            'name.max' => 'O campo :attribute não pode ter mais de :max caracteres.',
             'name.unique' => 'Já existe uma categoria com este nome.',
+            'description.max' => 'O campo :attribute não pode ter mais de :max caracteres.',
             'image.image' => 'O ficheiro tem de ser uma imagem.',
             'image.mimes' => 'A imagem tem de ser JPG, PNG ou WEBP.',
             'image.max' => 'A imagem não pode ter mais de 2 MB.',
             'image.uploaded' => 'Não foi possível enviar a imagem (máximo 2 MB).',
+            // Regra geral (sem mensagem própria por campo)
+            'string' => 'O campo :attribute tem de ser texto.',
+        ], [
+            // Nomes dos campos usados no :attribute das mensagens
+            'name' => 'nome',
+            'description' => 'descrição',
+            'image' => 'imagem',
         ]);
 
         unset($data['image']);
 
+        // Se houver imagem, faz upload e guarda o caminho no campo image_url
         if ($request->hasFile('image')) {
             $data['image_url'] = Category::uploadImage($request->file('image'), 'categories');
         }

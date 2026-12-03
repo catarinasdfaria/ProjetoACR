@@ -12,9 +12,6 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
-/**
- * Registo de utilizadores (estrutura do Laravel Breeze).
- */
 class RegisteredUserController extends Controller
 {
     /** Mostra o formulário de registo. */
@@ -33,12 +30,22 @@ class RegisteredUserController extends Controller
         ], [
             'name.required' => 'Indique o seu nome.',
             'name.min' => 'O nome deve ter pelo menos :min caracteres.',
+            'name.max' => 'O campo :attribute não pode ter mais de :max caracteres.',
             'email.required' => 'Indique o seu email.',
             'email.email' => 'Indique um email válido.',
+            'email.max' => 'O campo :attribute não pode ter mais de :max caracteres.',
             'email.unique' => 'Já existe uma conta com este email.',
             'password.required' => 'Indique uma palavra-passe.',
             'password.min' => 'A palavra-passe deve ter pelo menos :min caracteres.',
             'password.confirmed' => 'A confirmação da palavra-passe não coincide.',
+            // Regras gerais (sem mensagem própria por campo)
+            'string' => 'O campo :attribute tem de ser texto.',
+            'lowercase' => 'O campo :attribute tem de estar em minúsculas.',
+        ], [
+            // Nomes dos campos usados no :attribute das mensagens
+            'name' => 'nome',
+            'email' => 'email',
+            'password' => 'palavra-passe',
         ]);
 
         $user = User::create([

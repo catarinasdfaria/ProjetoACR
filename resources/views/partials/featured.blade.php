@@ -1,4 +1,4 @@
-{{-- Destaque aleatório (exigido no enunciado): $featured vem do controller com Product::inRandomOrder()->first() --}}
+{{-- Destaque aleatório : $featured vem do controller com Product::inRandomOrder()->first() --}}
 @if ($featured)
     <div class="card mt-5">
         <div class="row g-0 align-items-center">

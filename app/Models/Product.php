@@ -20,7 +20,7 @@ class Product extends Model
         return $this->belongsTo(Category::class);
     }
 
-    /** Preço formatado em euros: $product->formatted_price -> "39,90 €" */
+    // Acessor para formatar o preço com duas casas decimais e símbolo de euro
     public function getFormattedPriceAttribute(): string
     {
         return number_format((float) $this->price, 2, ',', '.') . ' €';

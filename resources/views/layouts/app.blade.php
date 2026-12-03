@@ -30,7 +30,7 @@
                 @endcan
             </ul>
 
-            {{-- Visitante: Entrar / Registar. Utilizador autenticado: nome + Sair --}}
+            {{-- Visitante: Entrar / Registar. User: nome + Sair --}}
             @guest
                 <a class="btn btn-outline-primary btn-sm me-2" href="{{ route('login') }}">Entrar</a>
                 <a class="btn btn-primary btn-sm" href="{{ route('register') }}">Registar</a>

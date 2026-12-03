@@ -7,9 +7,6 @@ use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 
-/**
- * Páginas que não pertencem a nenhum Model: página inicial e contactos.
- */
 class PageController extends Controller
 {
     public function home()
@@ -35,10 +32,20 @@ class PageController extends Controller
         ], [
             'name.required' => 'Indique o seu nome.',
             'name.min' => 'O nome deve ter pelo menos :min caracteres.',
+            'name.max' => 'O campo :attribute não pode ter mais de :max caracteres.',
             'email.required' => 'Indique o seu email.',
             'email.email' => 'Indique um email válido.',
+            'email.max' => 'O campo :attribute não pode ter mais de :max caracteres.',
             'message.required' => 'Escreva a sua mensagem.',
             'message.min' => 'A mensagem deve ter pelo menos :min caracteres.',
+            'message.max' => 'O campo :attribute não pode ter mais de :max caracteres.',
+            // Regra geral (sem mensagem própria por campo)
+            'string' => 'O campo :attribute tem de ser texto.',
+        ], [
+            // Nomes dos campos usados no :attribute das mensagens
+            'name' => 'nome',
+            'email' => 'email',
+            'message' => 'mensagem',
         ]);
 
         try {

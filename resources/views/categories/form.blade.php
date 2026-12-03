@@ -1,4 +1,3 @@
-{{-- Formulário usado para CRIAR (/categorias/nova) e EDITAR (/categorias/{id}/editar) --}}
 @extends('layouts.app')
 
 @section('title', $category->exists ? 'Editar categoria' : 'Nova categoria')

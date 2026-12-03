@@ -8,11 +8,6 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
-/**
- * Dados de exemplo: 2 utilizadores de teste, 6 categorias e 12 produtos.
- * Usa updateOrCreate, por isso pode ser corrido mais do que uma vez sem duplicar.
- * As imagens estão em public/images/categories e public/images/products.
- */
 class DatabaseSeeder extends Seeder
 {
     public function run(): void

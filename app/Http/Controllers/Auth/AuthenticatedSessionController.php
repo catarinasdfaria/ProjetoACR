@@ -9,9 +9,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
-/**
- * Login e logout (estrutura do Laravel Breeze).
- */
 class AuthenticatedSessionController extends Controller
 {
     /** Mostra o formulário de login. */
@@ -27,7 +24,6 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        // Volta à página que o utilizador queria abrir, ou à página inicial
         return redirect()->intended(route('home'));
     }
 
